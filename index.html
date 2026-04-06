@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Submission Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">&#128196; <span>FormPortal</span></div>
+  <ul>
+    <li><a href="index.html" class="active">Submit Form</a></li>
+    <li><a href="admin.html">Admin Dashboard</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <h1>Application Form Submission</h1>
+  <p>Follow the steps below to download, fill and submit your application form.</p>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="container">
+
+  <!-- STEP-BY-STEP INSTRUCTIONS -->
+  <p class="section-title">&#128221; How It Works</p>
+  <div class="steps-grid">
+
+    <div class="step-card">
+      <div class="step-number">1</div>
+      <div class="step-icon">&#11015;&#65039;</div>
+      <h3>Download Form</h3>
+      <p>Click the <strong>Download Form</strong> button to get the application form in PDF format.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">2</div>
+      <div class="step-icon">&#9999;&#65039;</div>
+      <h3>Fill the Form</h3>
+      <p>Open the downloaded PDF and fill in all required details carefully.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">3</div>
+      <div class="step-icon">&#128190;</div>
+      <h3>Save the Form</h3>
+      <p>After filling, save the completed form on your device.</p>
+    </div>
+
+    <div class="step-card">
+      <div class="step-number">4</div>
+      <div class="step-icon">&#11014;&#65039;</div>
+      <h3>Upload Filled PDF</h3>
+      <p>Click the <strong>Upload Form</strong> button and upload the filled PDF.</p>
+    </div>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="action-panel">
+    <h2>&#128203; Actions</h2>
+    <div class="action-buttons">
+      <button class="btn btn-primary" id="downloadBtn">
+        &#11015;&#65039; Download Form
+      </button>
+      <button class="btn btn-success" id="uploadBtn">
+        &#11014;&#65039; Upload Filled PDF
+      </button>
+      <input type="file" id="fileInput" accept=".pdf" />
+    </div>
+    <div class="upload-feedback" id="uploadFeedback"></div>
+  </div>
+
+  <!-- SUBMITTED FORMS TABLE -->
+  <p class="section-title">&#128203; My Submissions</p>
+  <div class="table-wrapper">
+    <div class="table-header">
+      <h2>Submitted Forms List</h2>
+      <span class="badge green" id="countBadge">0</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>File Name</th>
+          <th>Size</th>
+          <th>Uploaded At</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="submissionBody">
+        <tr><td colspan="5">
+          <div class="empty-state">
+            <div class="icon">&#128194;</div>
+            <p>No forms submitted yet.</p>
+          </div>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  &copy; 2026 FormPortal &mdash; All rights reserved.
+  &nbsp;|&nbsp; <a href="admin.html" style="color:#4fc3f7;">Admin Dashboard &rarr;</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

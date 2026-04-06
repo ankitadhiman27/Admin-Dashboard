@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard – FormPortal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">&#128196; <span>FormPortal</span></div>
+  <ul>
+    <li><a href="index.html">Submit Form</a></li>
+    <li><a href="admin.html" class="active">Admin Dashboard</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+  <h1>&#128274; Admin Dashboard</h1>
+  <p>Review, approve, reject and manage all submitted application forms.</p>
+</div>
+
+<!-- ── MAIN ── -->
+<div class="container">
+
+  <!-- STATS -->
+  <p class="section-title">&#128200; Overview</p>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon blue">&#128196;</div>
+      <div class="stat-info">
+        <h3 id="statTotal">0</h3>
+        <p>Total Submissions</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon yellow">&#9203;</div>
+      <div class="stat-info">
+        <h3 id="statPending">0</h3>
+        <p>Pending Review</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green">&#9989;</div>
+      <div class="stat-info">
+        <h3 id="statReviewed">0</h3>
+        <p>Reviewed</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon red">&#10060;</div>
+      <div class="stat-info">
+        <h3 id="statRejected">0</h3>
+        <p>Rejected</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH + FILTER + ACTIONS -->
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="&#128269; Search by file name or ID…" />
+    <select id="filterStatus">
+      <option value="">All Statuses</option>
+      <option value="pending">Pending</option>
+      <option value="reviewed">Reviewed</option>
+      <option value="rejected">Rejected</option>
+    </select>
+    <button class="btn btn-outline btn-sm" onclick="exportCSV()">&#128229; Export CSV</button>
+    <button class="btn btn-danger btn-sm" id="clearAllBtn">&#128465; Clear All</button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-wrapper">
+    <div class="table-header">
+      <h2>All Submitted Forms</h2>
+      <span class="badge" id="adminCount">–</span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>File Name</th>
+          <th>Size</th>
+          <th>Uploaded At</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="adminBody">
+        <tr><td colspan="6">
+          <div class="empty-state">
+            <div class="icon">&#128218;</div>
+            <p>Loading…</p>
+          </div>
+        </td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /container -->
+
+<!-- ── DETAIL MODAL ── -->
+<div class="modal-overlay" id="detailModal">
+  <div class="modal">
+    <h2>&#128196; Submission Details</h2>
+    <div class="modal-row"><label>File Name</label><span id="modalName">–</span></div>
+    <div class="modal-row"><label>File Size</label><span id="modalSize">–</span></div>
+    <div class="modal-row"><label>Uploaded At</label><span id="modalDate">–</span></div>
+    <div class="modal-row"><label>Status</label><span id="modalStatus">–</span></div>
+    <div class="modal-row"><label>Submission ID</label><span id="modalId" style="font-family:monospace;font-size:.8rem;">–</span></div>
+    <div class="modal-actions">
+      <button class="btn btn-success btn-sm" id="modalApprove">&#9989; Mark Reviewed</button>
+      <button class="btn btn-danger btn-sm"  id="modalReject">&#10060; Reject</button>
+      <button class="btn btn-danger btn-sm"  id="modalDelete">&#128465; Delete</button>
+      <button class="btn btn-outline btn-sm" id="modalClose">Close</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 FormPortal Admin &mdash; All rights reserved.
+  &nbsp;|&nbsp; <a href="index.html" style="color:#4fc3f7;">&larr; Back to Portal</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
